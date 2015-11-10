@@ -1,6 +1,6 @@
 ### How to use
 
-Normal use:
+Normal usage:
 ```java
 Log.i(TAG, "default output format");
 
@@ -18,16 +18,16 @@ Log.i(TAG, "default output format", new Throwable());
             ......
 ```
 
-Don't need line information? just disable it like below(In this situation it hehaves same as android.util.Log):
+Disable print line infomation:
 ```java
 Log.enablePrintLineInfo(false);
 Log.i(TAG, "disable print line info");
 
-// logcat outpu
+// logcat output
 ...I/MainActivity: disable print line info
 ```
 
-Only print log level above "Info" ? Yes, you can
+Setup log level:
 ```java
 Log.enablePrintLineInfo(false);
 Log.level(Log.LEVEL_I);
@@ -37,13 +37,13 @@ Log.i(TAG, "info");
 Log.w(TAG, "warn");
 Log.e(TAG, "error");
 
-// logcat outpu
+// logcat output
 ...I/MainActivity: info
 ...W/MainActivity: warn
 ...E/MainActivity: error
 ```
 
-Don't need log? just disable all output like below:
+Disable log:
 ```java
 Log.enable(false);
 Log.v(TAG, "disable log");
@@ -51,7 +51,7 @@ Log.v(TAG, "disable log");
 // logcat output none
 ```
 
-Don't like default log format? Ok, you can define custom formatter like below:
+Define custom output format:
 ```java
 Log.Formatter formatter = new Log.Formatter() {
 
@@ -85,7 +85,34 @@ Log.i(TAG, "custom formatter");
 ...I/MainActivity: ---------------------------------
 ```
 
-Other use:
+Hijack log output:
+```
+Log.restoreDefaultSetting();
+Log.setInterceptor(new Log.Interceptor() {
+    @Override
+    public boolean onIntercept(String tag, String msg) {
+        Log.v(TAG, "intercept " + msg);
+        return true;
+    }
+});
+Log.v(TAG, "AAA");
+Log.setInterceptor(new Log.Interceptor() {
+
+    @Override
+    public boolean onIntercept(String tag, String msg) {
+        Log.v(TAG, "don't intercept " + msg);
+        return false;
+    }
+});
+Log.v(TAG, "BBB");
+
+// logcat output
+...V/MainActivity﹕ com.whinc.util.test.MainActivity$3.onIntercept(MainActivity.java:142):intercept AAA
+...V/MainActivity﹕ com.whinc.util.test.MainActivity$4.onIntercept(MainActivity.java:155):don't intercept BBB
+...V/MainActivity﹕ com.whinc.util.test.MainActivity.testLog2(MainActivity.java:159):BBB
+```
+
+Other usage:
 
 ```
 // print specified depth call stack info 
