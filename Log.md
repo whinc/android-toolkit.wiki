@@ -88,14 +88,12 @@ Log.i(TAG, "custom formatter");
 Other use:
 
 ```
-// print call stack info 
+// print specified depth call stack info 
 Log.printCallStack(2);
 
 // logcat output
 ... V/﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:130)
     com.whinc.util.test.MainActivity.onOptionsItemSelected(MainActivity.java:49)
-
-// 
 ```
 
 reference to
