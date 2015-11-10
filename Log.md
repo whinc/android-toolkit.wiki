@@ -6,6 +6,16 @@ Log.i(TAG, "default output format");
 
 // logcat output 
 ... I/MainActivity: com.whinc.util.test.MainActivity.testLog(MainActivity.java:91):default output format
+
+Log.i(TAG, "default output format", new Throwable());
+
+// logcat output
+... I/MainActivity﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:92):default output format
+    java.lang.Throwable
+            at com.whinc.util.test.MainActivity.testLog(MainActivity.java:92)
+            at com.whinc.util.test.MainActivity.onOptionsItemSelected(MainActivity.java:49)
+            at android.app.Activity.onMenuItemSelected(Activity.java:2609)
+            ......
 ```
 
 Don't need line information? just disable it like below(In this situation it hehaves same as android.util.Log):
