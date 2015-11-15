@@ -92,7 +92,7 @@ Log.setInterceptor(new Log.Interceptor() {
     @Override
     public boolean onIntercept(String tag, String msg) {
         Log.v(TAG, "intercept " + msg);
-        return true;
+        return true;        // return true to consume the log message
     }
 });
 Log.v(TAG, "AAA");
@@ -101,7 +101,7 @@ Log.setInterceptor(new Log.Interceptor() {
     @Override
     public boolean onIntercept(String tag, String msg) {
         Log.v(TAG, "don't intercept " + msg);
-        return false;
+        return false;       // return false to don't consume the log message
     }
 });
 Log.v(TAG, "BBB");
