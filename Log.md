@@ -85,7 +85,7 @@ Log.i(TAG, "custom formatter");
 ...I/MainActivity: ---------------------------------
 ```
 
-Hijack log output:
+Intercept log output:
 ```
 Log.restoreDefaultSetting();
 Log.setInterceptor(new Log.Interceptor() {
