@@ -116,10 +116,10 @@ Other usage:
 
 ```
 // print specified depth call stack info 
-Log.printCallStack(2);
+Log.printCallStack(TAG, 2);
 
 // logcat output
-... V/﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:130)
+... V/MainActivity:﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:130)
     com.whinc.util.test.MainActivity.onOptionsItemSelected(MainActivity.java:49)
 ```
 
