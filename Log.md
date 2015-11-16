@@ -8,7 +8,7 @@ Log.i(TAG, "default output format");
 
 int callStackDepth = 3;
 Log.i(TAG, "default output format"， callStackDepth);
-... I/MainActivity: com.whinc.util.test.MainActivity.testLog(MainActivity.java:91):default output format
+... I/MainActivity: com.whinc.util.test.MainActivity.testLogInfo(MainActivity.java:91):default output format
 ... I/MainActivity﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:130)
     com.whinc.util.test.MainActivity.onOptionsItemSelected(MainActivity.java:49)
 
