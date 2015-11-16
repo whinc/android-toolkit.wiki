@@ -3,12 +3,19 @@
 Normal usage:
 ```java
 Log.i(TAG, "default output format");
+// logcat output 
+... I/MainActivity: com.whinc.util.test.MainActivity.testLog(MainActivity.java:91):default output format
+
+int callStackDepth = 3;
+Log.i(TAG, "default output format"， callStackDepth);
+... I/MainActivity: com.whinc.util.test.MainActivity.testLog(MainActivity.java:91):default output format
+... I/MainActivity﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:130)
+    com.whinc.util.test.MainActivity.onOptionsItemSelected(MainActivity.java:49)
 
 // logcat output 
 ... I/MainActivity: com.whinc.util.test.MainActivity.testLog(MainActivity.java:91):default output format
 
 Log.i(TAG, "default output format", new Throwable());
-
 // logcat output
 ... I/MainActivity﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:92):default output format
     java.lang.Throwable
@@ -110,17 +117,6 @@ Log.v(TAG, "BBB");
 ...V/MainActivity﹕ com.whinc.util.test.MainActivity$3.onIntercept(MainActivity.java:142):intercept AAA
 ...V/MainActivity﹕ com.whinc.util.test.MainActivity$4.onIntercept(MainActivity.java:155):don't intercept BBB
 ...V/MainActivity﹕ com.whinc.util.test.MainActivity.testLog2(MainActivity.java:159):BBB
-```
-
-Other usage:
-
-```
-// print specified depth call stack info 
-Log.printCallStack(TAG, 2);
-
-// logcat output
-... V/MainActivity:﹕ com.whinc.util.test.MainActivity.testLog(MainActivity.java:130)
-    com.whinc.util.test.MainActivity.onOptionsItemSelected(MainActivity.java:49)
 ```
 
 reference to
