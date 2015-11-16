@@ -1,5 +1,20 @@
 ### How to use
 
+Primary method of `Log` class:
+
+```
+// v, d, i, w, e
+public static void v(String tag, String msg);
+public static void v(String tag, String msg, int callStackDepth);
+public static void v(String tag, String msg, Throwable tr);
+
+public static void enable(boolean b);
+public static void level(@Level int level);
+public static void enablePrintLineInfo(boolean b);
+public static Formatter setFormatter(Formatter formatter);
+public static void setInterceptor(Interceptor interceptor);
+```
+
 Normal usage:
 ```java
 Log.i(TAG, "default output format");
