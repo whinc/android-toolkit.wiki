@@ -2,7 +2,7 @@
 
 Primary method of `Log` class:
 
-```
+```java
 // v, d, i, w, e
 public static void v(String tag, String msg);
 public static void v(String tag, String msg, int callStackDepth);
@@ -106,7 +106,7 @@ Log.i(TAG, "custom formatter");
 ```
 
 Intercept log output:
-```
+```java
 Log.restoreDefaultSetting();
 Log.setInterceptor(new Log.Interceptor() {
     @Override
